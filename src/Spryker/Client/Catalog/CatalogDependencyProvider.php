@@ -154,6 +154,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
 
     public const string PLUGINS_PRODUCT_CONCRETE_SUGGESTION_ENRICHER = 'PLUGINS_PRODUCT_CONCRETE_SUGGESTION_ENRICHER';
 
+    public const string PLUGINS_PRODUCT_CONCRETE_STORAGE_SEARCH_RESULT_FILTER = 'PLUGINS_PRODUCT_CONCRETE_STORAGE_SEARCH_RESULT_FILTER';
+
     /**
      * @param \Spryker\Client\Kernel\Container $container
      *
@@ -191,6 +193,7 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
         $container = $this->addSearchResultCountPlugins($container);
         $container = $this->addProductConcreteStorageSearchPlugin($container);
         $container = $this->addProductConcreteSuggestionEnricherPlugins($container);
+        $container = $this->addProductConcreteStorageSearchResultFilterPlugins($container);
 
         return $container;
     }
@@ -807,6 +810,23 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
      * @return array<\Spryker\Client\CatalogExtension\Dependency\Plugin\ProductConcreteSuggestionEnricherPluginInterface>
      */
     protected function getProductConcreteSuggestionEnricherPlugins(): array
+    {
+        return [];
+    }
+
+    protected function addProductConcreteStorageSearchResultFilterPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_PRODUCT_CONCRETE_STORAGE_SEARCH_RESULT_FILTER, function (): array {
+            return $this->getProductConcreteStorageSearchResultFilterPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @return array<\Spryker\Client\CatalogExtension\Dependency\Plugin\ProductConcreteStorageSearchResultFilterPluginInterface>
+     */
+    protected function getProductConcreteStorageSearchResultFilterPlugins(): array
     {
         return [];
     }

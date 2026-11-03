@@ -23,6 +23,11 @@ class CatalogClient extends AbstractClient implements CatalogClientInterface
     protected const string CATALOG_SEARCH_PRODUCTS_KEY = 'products';
 
     /**
+     * @uses \Spryker\Client\Catalog\Plugin\Elasticsearch\ResultFormatter\ProductConcreteCatalogSearchResultFormatterPlugin::NAME
+     */
+    protected const string PRODUCT_CONCRETE_SEARCH_RESULT_KEY = 'ProductConcreteCatalogSearchResultFormatterPlugin';
+
+    /**
      * {@inheritDoc}
      *
      * @api
@@ -226,9 +231,12 @@ class CatalogClient extends AbstractClient implements CatalogClientInterface
                 continue;
             }
 
-            $skuResult = $plugin->searchProductConcretes($productConcreteCriteriaFilterTransfer);
+            $skuResult = $this->filterProductConcreteStorageSearchResult(
+                $plugin->searchProductConcretes($productConcreteCriteriaFilterTransfer),
+                $productConcreteCriteriaFilterTransfer,
+            );
 
-            if ($skuResult) {
+            if ($this->hasProductConcretes($skuResult)) {
                 return $skuResult;
             }
 
@@ -241,9 +249,47 @@ class CatalogClient extends AbstractClient implements CatalogClientInterface
             $catalogSearchResults = $this->catalogSearch((string)$productConcreteCriteriaFilterTransfer->getSearchString(), $requestParameters);
             $abstractSearchResults = $catalogSearchResults[static::CATALOG_SEARCH_PRODUCTS_KEY] ?? [];
 
-            return $plugin->searchProductConcretesByAbstractSearchResults($abstractSearchResults);
+            return $this->filterProductConcreteStorageSearchResult(
+                $plugin->searchProductConcretesByAbstractSearchResults($abstractSearchResults),
+                $productConcreteCriteriaFilterTransfer,
+            );
         }
 
         return [];
+    }
+
+    /**
+     * @param array<string, mixed> $productConcreteSearchResult
+     */
+    protected function hasProductConcretes(array $productConcreteSearchResult): bool
+    {
+        if (!array_key_exists(static::PRODUCT_CONCRETE_SEARCH_RESULT_KEY, $productConcreteSearchResult)) {
+            return $productConcreteSearchResult !== [];
+        }
+
+        return $productConcreteSearchResult[static::PRODUCT_CONCRETE_SEARCH_RESULT_KEY] !== [];
+    }
+
+    /**
+     * @param array<string, array<\Generated\Shared\Transfer\ProductConcretePageSearchTransfer>> $productConcreteSearchResult
+     *
+     * @return array<string, array<\Generated\Shared\Transfer\ProductConcretePageSearchTransfer>>
+     */
+    protected function filterProductConcreteStorageSearchResult(
+        array $productConcreteSearchResult,
+        ProductConcreteCriteriaFilterTransfer $productConcreteCriteriaFilterTransfer
+    ): array {
+        if (!isset($productConcreteSearchResult[static::PRODUCT_CONCRETE_SEARCH_RESULT_KEY])) {
+            return $productConcreteSearchResult;
+        }
+
+        foreach ($this->getFactory()->getProductConcreteStorageSearchResultFilterPlugins() as $productConcreteStorageSearchResultFilterPlugin) {
+            $productConcreteSearchResult[static::PRODUCT_CONCRETE_SEARCH_RESULT_KEY] = $productConcreteStorageSearchResultFilterPlugin->filter(
+                $productConcreteSearchResult[static::PRODUCT_CONCRETE_SEARCH_RESULT_KEY],
+                $productConcreteCriteriaFilterTransfer,
+            );
+        }
+
+        return $productConcreteSearchResult;
     }
 }

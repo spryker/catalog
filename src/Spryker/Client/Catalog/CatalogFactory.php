@@ -369,4 +369,12 @@ class CatalogFactory extends AbstractFactory
     {
         return $this->getProvidedDependency(CatalogDependencyProvider::PLUGINS_PRODUCT_CONCRETE_SUGGESTION_ENRICHER);
     }
+
+    /**
+     * @return array<\Spryker\Client\CatalogExtension\Dependency\Plugin\ProductConcreteStorageSearchResultFilterPluginInterface>
+     */
+    public function getProductConcreteStorageSearchResultFilterPlugins(): array
+    {
+        return $this->getProvidedDependency(CatalogDependencyProvider::PLUGINS_PRODUCT_CONCRETE_STORAGE_SEARCH_RESULT_FILTER);
+    }
 }

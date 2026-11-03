@@ -106,6 +106,8 @@ interface CatalogClientInterface
      * - Finds concrete products at Elasticsearch by full-text.
      * - Filters results by searchString and locale.
      * - Limit can be specified.
+     * - When the concrete product search in storage is enabled, executes the stack of {@link \Spryker\Client\CatalogExtension\Dependency\Plugin\ProductConcreteStorageSearchResultFilterPluginInterface} plugins on the found concrete products.
+     * - A storage search result without the `ProductConcreteCatalogSearchResultFormatterPlugin` result key is returned unfiltered.
      *
      * @api
      *
