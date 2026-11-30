@@ -14,6 +14,8 @@ use Spryker\Client\Catalog\PluginResolver\QueryPluginResolver;
 use Spryker\Client\Catalog\PluginResolver\QueryPluginResolverInterface;
 use Spryker\Client\Catalog\PluginResolver\ResultFormatterPluginResolver;
 use Spryker\Client\Catalog\PluginResolver\ResultFormatterPluginResolverInterface;
+use Spryker\Client\Catalog\ResultFormatter\CatalogSearchResultFormatter;
+use Spryker\Client\Catalog\ResultFormatter\CatalogSearchResultFormatterInterface;
 use Spryker\Client\Catalog\Search\SuggestMultiSearcher;
 use Spryker\Client\Catalog\Search\SuggestMultiSearcherInterface;
 use Spryker\Client\Kernel\AbstractFactory;
@@ -376,5 +378,10 @@ class CatalogFactory extends AbstractFactory
     public function getProductConcreteStorageSearchResultFilterPlugins(): array
     {
         return $this->getProvidedDependency(CatalogDependencyProvider::PLUGINS_PRODUCT_CONCRETE_STORAGE_SEARCH_RESULT_FILTER);
+    }
+
+    public function createCatalogSearchResultFormatter(): CatalogSearchResultFormatterInterface
+    {
+        return new CatalogSearchResultFormatter();
     }
 }

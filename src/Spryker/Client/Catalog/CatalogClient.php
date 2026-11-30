@@ -18,12 +18,12 @@ use Symfony\Component\HttpFoundation\Response;
 class CatalogClient extends AbstractClient implements CatalogClientInterface
 {
     /**
-     * @uses \Spryker\Client\Catalog\Plugin\Elasticsearch\ResultFormatter\RawCatalogSearchResultFormatterPlugin::NAME
+     * @uses \Spryker\Client\Catalog\Plugin\SearchElasticsearch\ResultFormatter\RawCatalogSearchResultFormatterPlugin::NAME
      */
     protected const string CATALOG_SEARCH_PRODUCTS_KEY = 'products';
 
     /**
-     * @uses \Spryker\Client\Catalog\Plugin\Elasticsearch\ResultFormatter\ProductConcreteCatalogSearchResultFormatterPlugin::NAME
+     * @uses \Spryker\Client\Catalog\Plugin\SearchElasticsearch\ResultFormatter\ProductConcreteCatalogSearchResultFormatterPlugin::NAME
      */
     protected const string PRODUCT_CONCRETE_SEARCH_RESULT_KEY = 'ProductConcreteCatalogSearchResultFormatterPlugin';
 

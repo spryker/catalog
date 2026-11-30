@@ -13,6 +13,8 @@ use Generated\Shared\Transfer\ProductConcretePageSearchTransfer;
 use Spryker\Client\Search\Plugin\Elasticsearch\ResultFormatter\AbstractElasticsearchResultFormatterPlugin;
 
 /**
+ * @deprecated Use {@link \Spryker\Client\Catalog\Plugin\SearchElasticsearch\ResultFormatter\ProductConcreteCatalogSearchResultFormatterPlugin} instead.
+ *
  * @method \Spryker\Client\Catalog\CatalogFactory getFactory()
  */
 class ProductConcreteCatalogSearchResultFormatterPlugin extends AbstractElasticsearchResultFormatterPlugin

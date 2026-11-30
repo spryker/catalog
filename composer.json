@@ -16,12 +16,14 @@
         "spryker/code-sniffer": "*",
         "spryker/elastica": "*",
         "spryker/product-page-search": "*",
+        "spryker/search-elasticsearch": "*",
         "spryker/testify": "*"
     },
     "suggest": {
         "spryker/config": "If you want to use Elastica plugins.",
         "spryker/elastica": "If you want to use Elastica plugins.",
         "spryker/product-page-search": "If you want to use ProductPageSearch plugins, minimum required version: 0.1.0.",
+        "spryker/search-elasticsearch": "If you want to use search plugins.",
         "spryker/search-http": "If you want to use SearchHttp plugins (for Algolia ACP app)."
     },
     "autoload": {
