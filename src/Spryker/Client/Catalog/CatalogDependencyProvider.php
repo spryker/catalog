@@ -283,6 +283,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @example
      *  return [
      *      SearchHttpConfig::TYPE_SEARCH_HTTP => [
@@ -309,6 +311,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @example
      *  return [
      *      SearchHttpConfig::TYPE_SUGGESTION_SEARCH_HTTP => [
@@ -503,6 +507,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Search\Dependency\Plugin\QueryExpanderPluginInterface>
      */
     protected function createCatalogSearchQueryExpanderPlugins()
@@ -511,6 +517,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @example
      *  return [
      *      SearchHttpConfig::TYPE_SEARCH_HTTP => [
@@ -528,6 +536,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Search\Dependency\Plugin\ResultFormatterPluginInterface>
      */
     protected function createCatalogSearchResultFormatterPlugins()
@@ -536,6 +546,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @example
      *  return [
      *      SearchHttpConfig::TYPE_SEARCH_HTTP => [
@@ -562,6 +574,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @example
      *  return [
      *      SearchHttpConfig::TYPE_SEARCH_HTTP => [
@@ -608,6 +622,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Search\Dependency\Plugin\QueryExpanderPluginInterface|\Spryker\Client\SearchExtension\Dependency\Plugin\QueryExpanderPluginInterface>
      */
     protected function createSuggestionQueryExpanderPlugins()
@@ -616,6 +632,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Search\Dependency\Plugin\ResultFormatterPluginInterface|\Spryker\Client\SearchExtension\Dependency\Plugin\ResultFormatterPluginInterface>
      */
     protected function createSuggestionResultFormatterPlugins()
@@ -624,6 +642,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Catalog\Dependency\Plugin\FacetConfigTransferBuilderPluginInterface>
      */
     protected function getFacetConfigTransferBuilderPlugins()
@@ -632,6 +652,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @example
      *  return [
      *      SearchHttpConfig::TYPE_SEARCH_HTTP => [
@@ -649,6 +671,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Catalog\Dependency\Plugin\SortConfigTransferBuilderPluginInterface>
      */
     protected function getSortConfigTransferBuilderPlugins()
@@ -657,6 +681,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Search\Dependency\Plugin\QueryExpanderPluginInterface|\Spryker\Client\SearchExtension\Dependency\Plugin\QueryExpanderPluginInterface>
      */
     protected function createCatalogSearchCountQueryExpanderPlugins(): array
@@ -694,6 +720,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Search\Dependency\Plugin\ResultFormatterPluginInterface>
      */
     protected function getProductConcreteCatalogSearchResultFormatterPlugins(): array
@@ -711,6 +739,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @example
      *  return [
      *      SearchHttpConfig::TYPE_SEARCH_HTTP => [
@@ -728,6 +758,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Search\Dependency\Plugin\QueryExpanderPluginInterface|\Spryker\Client\SearchExtension\Dependency\Plugin\QueryExpanderPluginInterface>
      */
     protected function getProductConcreteCatalogSearchQueryExpanderPlugins(): array
@@ -745,6 +777,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @example
      *  return [
      *      SearchHttpConfig::TYPE_PRODUCT_CONCRETE_SEARCH_HTTP => [
@@ -790,6 +824,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\CatalogExtension\Dependency\Plugin\ProductConcreteStorageSearchPluginInterface>
      */
     protected function getProductConcreteStorageSearchPlugins(): array
@@ -807,6 +843,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\CatalogExtension\Dependency\Plugin\ProductConcreteSuggestionEnricherPluginInterface>
      */
     protected function getProductConcreteSuggestionEnricherPlugins(): array
@@ -824,6 +862,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\CatalogExtension\Dependency\Plugin\ProductConcreteStorageSearchResultFilterPluginInterface>
      */
     protected function getProductConcreteStorageSearchResultFilterPlugins(): array
