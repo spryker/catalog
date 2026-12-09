@@ -470,6 +470,8 @@ class CatalogDependencyProvider extends AbstractDependencyProvider
 
     protected function addProductConcreteCatalogSearchQueryPlugin(Container $container): Container
     {
+        // The query plugin keeps the search string, so every consumer needs its own instance: the factory is deliberate.
+        // phpcs:ignore SprykerConventions.DependencyProvider.ContainerSetClosure.SetWithoutClosure
         $container->set(static::PLUGIN_PRODUCT_CONCRETE_CATALOG_SEARCH_QUERY, $container->factory(function () {
             return $this->createProductConcreteCatalogSearchQueryPlugin();
         }));
